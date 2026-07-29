@@ -1,9 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 
-
-<!-- Mirrored from coderthemes.com/osen/layouts/auth-login.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 24 Dec 2025 02:31:39 GMT -->
-
 <head>
     <meta charset="utf-8" />
     <title>Log In | Osen - Responsive Bootstrap 5 Admin Dashboard</title>
@@ -12,7 +9,7 @@
     <meta content="Coderthemes" name="author" />
 
     <!-- App favicon -->
-    <link rel="shortcut icon" href="assets/images/favicon.ico">
+    <link rel="shortcut icon" href="{{ asset('assets/images/favicon.ico') }}">
 
     <!-- Theme Config Js -->
     <script src="{{ asset('assets/js/config.js') }}"></script>
@@ -33,14 +30,12 @@
         <div class="row g-0 justify-content-center w-100 m-xxl-5 px-xxl-4 m-3">
             <div class="col-xl-4 col-lg-5 col-md-6">
                 <div class="card overflow-hidden text-center h-100 p-xxl-4 p-3 mb-0">
-                    <a href="index.html" class="auth-brand mb-3">
-                        <img src="assets/images/logo-dark.png" alt="dark logo" height="24" class="logo-dark">
-                        <img src="assets/images/logo.png" alt="logo light" height="24" class="logo-light">
+                    <a href="#" class="auth-brand mb-3">
+                        <img src="{{ asset('assets/images/logo-dark.png') }}" alt="dark logo" height="24" class="logo-dark">
+                        <img src="{{ asset('assets/images/logo.png') }}" alt="logo light" height="24" class="logo-light">
                     </a>
 
                     <h3 class="fw-semibold mb-2">Login your account</h3>
-
-
 
                     <p class="fs-13 fw-semibold">Or Login With Email</p>
 
@@ -77,14 +72,15 @@
                                 <label class="form-check-label" for="checkbox">Remember me</label>
                             </div>
 
-                            <a href="{{ route('password.request') }}"
-                                class="text-muted border-bottom border-dashed">Forget Password</a>
+                            @if (Route::has('password.request'))
+                                <a href="{{ route('password.request') }}"
+                                    class="text-muted border-bottom border-dashed">Forget Password</a>
+                            @endif
                         </div>
                         <div class="d-grid">
                             <button class="btn btn-primary" type="submit">Login</button>
                         </div>
                     </form>
-
 
                     <p class="mt-auto mb-0">
                         <script>
@@ -104,8 +100,5 @@
     <script src="{{ asset('assets/js/app.js') }}"></script>
 
 </body>
-
-
-<!-- Mirrored from coderthemes.com/osen/layouts/auth-login.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 24 Dec 2025 02:31:39 GMT -->
 
 </html>
