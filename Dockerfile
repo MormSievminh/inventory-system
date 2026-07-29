@@ -29,5 +29,9 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 # ដំឡើង Laravel Dependencies
 RUN composer install --no-dev --optimize-autoloader
 
-# កំណត់សិទ្ធិ (Permissions) ដល់ Folder storage និង bootstrap/cache
-RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
+# ផ្តល់សិទ្ធិ Permissions ទៅឱ្យ Laravel Storage & Cache
+RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache \
+    && chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
+
+# រត់ Migration ដោយស្វ័យប្រវត្តិ រួចបញ្ជាឱ្យ Apache ដំណើរការ
+CMD php artisan migrate --force && apache2-foreground
