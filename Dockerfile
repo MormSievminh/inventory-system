@@ -1,4 +1,4 @@
-FROM php:8.2-apache
+FROM php:8.4-apache
 
 # ដំឡើង Tools និង PHP Extensions ដែល Laravel ត្រូវការ
 RUN apt-get update && apt-get install -y \
